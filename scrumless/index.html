@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrumless — Async Standup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Scrumless</h1>
+      <div class="header-actions">
+        <button id="exportBtn" class="secondary">Export</button>
+        <label class="import-label">
+          <input id="importFile" type="file" accept="application/json" hidden />
+          <span class="secondary">Import</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Team</h2>
+          <div class="row gap">
+            <input id="teamName" placeholder="Team name" />
+            <button id="saveTeamBtn">Save</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="row gap">
+            <input id="memberName" placeholder="Add member name" />
+            <button id="addMemberBtn">Add</button>
+          </div>
+          <ul id="membersList" class="list"></ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Today’s Check-ins</h2>
+          <div class="row gap">
+            <input type="date" id="checkinDate" />
+            <select id="activeMember"></select>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="grid two">
+            <div>
+              <label>Yesterday</label>
+              <textarea id="yesterday" rows="4" placeholder="What did you do yesterday?"></textarea>
+            </div>
+            <div>
+              <label>Today</label>
+              <textarea id="today" rows="4" placeholder="What will you do today?"></textarea>
+            </div>
+          </div>
+          <div class="grid two">
+            <div>
+              <label>Blockers</label>
+              <textarea id="blockers" rows="3" placeholder="Anything blocking you?"></textarea>
+            </div>
+            <div>
+              <label>Mood</label>
+              <div class="row gap">
+                <select id="mood">
+                  <option value="🙂">🙂 Fine</option>
+                  <option value="😄">😄 Great</option>
+                  <option value="😐">😐 Meh</option>
+                  <option value="🙁">🙁 Down</option>
+                  <option value="😵">😵 Overwhelmed</option>
+                </select>
+                <input id="notes" placeholder="Optional notes" />
+              </div>
+            </div>
+          </div>
+          <div class="row end">
+            <button id="saveCheckinBtn">Save Check-in</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daily Summary</h2>
+          <div class="row gap">
+            <button id="generateSummaryBtn" class="secondary">Generate</button>
+            <button id="copySummaryBtn" class="secondary">Copy</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <textarea id="summary" rows="10" class="mono" placeholder="Summary will appear here..."></textarea>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>History</h2>
+          <div class="row gap">
+            <input type="date" id="historyFrom" />
+            <input type="date" id="historyTo" />
+            <button id="refreshHistoryBtn" class="secondary">Refresh</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="history"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Scrumless — replace status meetings with fast async updates.</span>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>
+
